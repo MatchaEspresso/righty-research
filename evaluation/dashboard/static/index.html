@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Righty Evaluation Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">R</span><span>Righty <b>Evaluation Lab</b></span></a>
+    <div class="top-actions">
+      <label class="session-control">Dataset <select id="sessionSelect" aria-label="Evaluation dataset"></select></label>
+      <a class="button" href="http://127.0.0.1:8765" target="_blank" rel="noreferrer">Open labeler</a>
+      <button id="runButton" class="button button-primary">Run both pipelines</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Deterministic replay · Apple Vision</p>
+        <h1>Know when the skeleton can be trusted.</h1>
+        <p class="hero-copy">Replay the same labeled attempts through Vision 2D and Vision 3D, compare their full pipelines, and isolate what temporal filtering and confidence gates actually change.</p>
+      </div>
+      <div class="run-card">
+        <div class="run-card-heading">
+          <span id="runStatusDot" class="status-dot"></span>
+          <div><b id="runStatusTitle">Loading dataset</b><small id="runStatusMessage">Checking labels and captures…</small></div>
+        </div>
+        <div class="progress-track"><span id="runProgress"></span></div>
+        <div class="run-meta"><span id="runProgressText">—</span><span id="generatedAt">No report yet</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="datasetHeading">
+      <div class="section-heading">
+        <div><p class="eyebrow">Ground truth</p><h2 id="datasetHeading">Dataset at a glance</h2></div>
+        <p id="datasetCaption" class="section-note">Human labels remain separate from model output.</p>
+      </div>
+      <div class="metric-grid dataset-grid">
+        <article class="metric-card"><span>Total attempts</span><strong id="totalLabels">—</strong><small>All candidate windows</small></article>
+        <article class="metric-card"><span>Usable</span><strong id="usableLabels">—</strong><small>Eligible for accuracy</small></article>
+        <article class="metric-card accent-orange"><span>Head shifted</span><strong id="shiftedLabels">—</strong><small>Positive labels</small></article>
+        <article class="metric-card"><span>No shift</span><strong id="noShiftLabels">—</strong><small>Negative labels</small></article>
+        <article class="metric-card accent-red"><span>Unreliable</span><strong id="unusableLabels">—</strong><small>Should be rejected</small></article>
+      </div>
+    </section>
+
+    <section class="panel calibration-panel" aria-labelledby="calibrationHeading">
+      <div class="panel-heading">
+        <div><p class="eyebrow">Randomized calibration</p><h2 id="calibrationHeading">Decision thresholds</h2></div>
+        <span class="environment-badge">2,000 splits</span>
+      </div>
+      <div id="calibrationContent" class="empty-copy">Loading threshold calibration…</div>
+    </section>
+
+    <section aria-labelledby="comparisonHeading">
+      <div class="section-heading">
+        <div><p class="eyebrow">Full configuration</p><h2 id="comparisonHeading">Pipeline comparison</h2></div>
+        <p class="section-note">Median filter + confidence gates, scored against usable labels.</p>
+      </div>
+      <div id="pipelineCards" class="pipeline-grid empty-panel">
+        <p>Run the evaluation to compare Vision 2D and Vision 3D.</p>
+      </div>
+    </section>
+
+    <section class="two-column">
+      <article class="panel" aria-labelledby="latencyHeading">
+        <div class="panel-heading"><div><p class="eyebrow">Serving performance</p><h2 id="latencyHeading">Latency &amp; throughput</h2></div><span class="environment-badge">Mac replay</span></div>
+        <div id="latencyContent" class="empty-copy">No runtime measurement yet.</div>
+      </article>
+      <article class="panel" aria-labelledby="safetyHeading">
+        <div class="panel-heading"><div><p class="eyebrow">Abstention behavior</p><h2 id="safetyHeading">Trust boundary</h2></div></div>
+        <div id="safetyContent" class="empty-copy">Run the pipelines to measure rejected unreliable clips and withheld usable feedback.</div>
+      </article>
+    </section>
+
+    <section class="panel wide-panel" aria-labelledby="ablationHeading">
+      <div class="section-heading compact">
+        <div><p class="eyebrow">2 providers × 4 variants</p><h2 id="ablationHeading">Ablation study</h2></div>
+        <div class="legend"><span><i class="dot dot-green"></i>Full</span><span><i class="dot dot-gray"></i>Ablated</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pipeline</th><th>Variant</th><th>Balanced accuracy</th><th>Selective accuracy</th><th>Usable coverage</th><th>Unreliable rejected</th><th>Unsafe feedback</th><th>Shot recall</th></tr></thead>
+          <tbody id="ablationRows"><tr><td colspan="8" class="empty-cell">No ablation results yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="casesHeading">
+      <div class="section-heading">
+        <div><p class="eyebrow">Auditable evidence</p><h2 id="casesHeading">Failure and rejection cases</h2></div>
+        <div class="filters" role="group" aria-label="Case filters">
+          <button class="filter active" data-case-filter="problems">Problems</button>
+          <button class="filter" data-case-filter="safe_rejection">Safe rejections</button>
+          <button class="filter" data-case-filter="all">All</button>
+        </div>
+      </div>
+      <div class="case-layout">
+        <div id="caseList" class="case-list empty-panel"><p>No per-shot evidence yet.</p></div>
+        <article id="caseDetail" class="case-detail">
+          <div class="video-shell"><video id="caseVideo" controls playsinline preload="metadata"></video><div id="videoPlaceholder" class="video-placeholder">Select a case to inspect the exact clip.</div></div>
+          <div id="caseDetailCopy" class="case-detail-copy"><p class="eyebrow">Selected case</p><h3>Nothing selected</h3><p>After replay, each prediction is linked back to the labeled three-second attempt.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel limitations" aria-labelledby="limitsHeading">
+      <div><p class="eyebrow">What is still missing</p><h2 id="limitsHeading">Evaluation limits</h2></div>
+      <ul id="limitationsList">
+        <li>Run the evaluation to load the dataset-specific limitations.</li>
+      </ul>
+    </section>
+
+    <section class="glossary" aria-labelledby="glossaryHeading">
+      <p class="eyebrow">Metric definitions</p><h2 id="glossaryHeading">How to read this page</h2>
+      <div class="glossary-grid">
+        <p><b>Balanced accuracy</b><span>Average recall for shifted and no-shift attempts, useful when classes are imbalanced.</span></p>
+        <p><b>Selective accuracy</b><span>Accuracy only on usable attempts where the pipeline chose to give feedback.</span></p>
+        <p><b>Usable coverage</b><span>Share of usable attempts that received feedback rather than an abstention.</span></p>
+        <p><b>Unreliable rejected</b><span>Share of unusable attempts explicitly rejected by the pipeline.</span></p>
+        <p><b>Unsafe feedback</b><span>Unusable attempts where the pipeline still produced head-shift feedback.</span></p>
+        <p><b>Shot recall</b><span>Share of labeled attempt windows where the shot event detector fired.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

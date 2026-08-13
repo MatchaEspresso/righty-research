@@ -1,0 +1,4 @@
+clip_id,shot_id,start_ms,end_ms,usable,head_shift,failure_reason,notes
+pilot-session,attempt-001,0,3000,true,false,,
+pilot-session,attempt-002,4000,7000,true,true,,
+pilot-session,attempt-003,8000,11000,false,,head_occluded,

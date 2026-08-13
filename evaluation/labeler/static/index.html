@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Righty Shot Review</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Righty home">
+      <span class="brand-mark">R</span>
+      <span>Righty <b>Video labeling</b></span>
+    </a>
+    <div class="top-actions">
+      <label class="session-picker">
+        <span>Session</span>
+        <select id="sessionSelect" aria-label="Session"></select>
+      </label>
+      <button id="importButton" class="button button-primary">
+        <span aria-hidden="true">＋</span> Import phone video
+      </button>
+      <a id="exportClipsButton" class="button" href="#" download>Download clips</a>
+      <a class="button" href="/api/labels.csv" download>Labels CSV</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-heading">
+        <div>
+          <p class="eyebrow">Review queue</p>
+          <h1 id="sessionName">No session yet</h1>
+        </div>
+        <button id="addShotButton" class="icon-button" title="Add a missed attempt" aria-label="Add a missed attempt">＋</button>
+      </div>
+      <div class="progress-copy">
+        <span id="progressText">0 of 0 labeled</span>
+        <strong id="progressPercent">0%</strong>
+      </div>
+      <div class="progress-track"><span id="progressBar"></span></div>
+      <div id="shotList" class="shot-list"></div>
+      <p class="privacy-note">Everything stays on this Mac. Model predictions are hidden while you label.</p>
+    </aside>
+
+    <section class="workspace">
+      <div id="emptyState" class="empty-state">
+        <div class="upload-mark" aria-hidden="true">↑</div>
+        <h2>Import a practice video</h2>
+        <p>Righty will find each basketball attempt, make a short review clip, and add it to your queue.</p>
+        <button class="button button-primary import-trigger">Choose video</button>
+        <p id="fileModeNotice" class="file-mode-notice hidden">You’re viewing the page file directly. Choose video will switch to the local Righty app. If it cannot connect, double-click <b>Open Righty Labeler.command</b> in the project folder first.</p>
+      </div>
+
+      <div id="reviewState" class="review-state hidden">
+        <div class="review-heading">
+          <div>
+            <p class="eyebrow" id="shotPosition">Attempt 1 of 1</p>
+            <h2 id="shotTitle">Shot 001</h2>
+          </div>
+          <div class="review-nav">
+            <button id="previousButton" class="button" title="Previous attempt (←)">← Previous</button>
+            <button id="nextButton" class="button" title="Next attempt (→)">Next →</button>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="video-column">
+            <div class="video-shell">
+              <video id="video" playsinline preload="metadata"></video>
+              <button id="videoPlayButton" class="video-play" aria-label="Play video">▶</button>
+              <div class="video-chip" id="durationChip">3.0 sec clip</div>
+            </div>
+            <div class="transport">
+              <button id="playButton" class="round-button" aria-label="Play or pause">▶</button>
+              <span id="currentTime">0:00.00</span>
+              <input id="scrubber" type="range" min="0" max="1" step="0.001" value="0" aria-label="Video position">
+              <span id="totalTime">0:03.00</span>
+              <label class="loop-toggle"><input id="loopToggle" type="checkbox" checked> Loop</label>
+            </div>
+            <details class="boundary-panel">
+              <summary>Candidate boundaries &amp; detection corrections</summary>
+              <p>Adjust if the gather or set point is cut off. Delete false detections; add missed attempts from the queue header.</p>
+              <div class="boundary-row">
+                <label>Start <span><input id="startTimeInput" type="number" min="0" step="0.1"> sec</span></label>
+                <label>End <span><input id="endTimeInput" type="number" min="0" step="0.1"> sec</span></label>
+                <button id="saveBoundaryButton" class="button">Re-cut clip</button>
+                <button id="deleteShotButton" class="button button-danger">Not a shot</button>
+              </div>
+            </details>
+          </div>
+
+          <form id="labelForm" class="label-card">
+            <div class="label-intro">
+              <p class="eyebrow">Label this attempt</p>
+              <h3>What happened in this attempt?</h3>
+              <p>Judge the movement from gather to set point. Don’t use whether the ball went in.</p>
+            </div>
+
+            <fieldset>
+              <legend>Can you reliably judge the attempt?</legend>
+              <div class="choice-row two-up" id="usableChoices">
+                <label class="choice"><input type="radio" name="usable" value="true"><span><b>Yes, usable</b><small>Head and torso are visible</small></span></label>
+                <label class="choice"><input type="radio" name="usable" value="false"><span><b>No, unusable</b><small>Something blocks a fair label</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset id="headShiftField" disabled>
+              <legend>Did the head shift right?</legend>
+              <p class="field-help">Compare head position relative to the torso—not relative to the frame.</p>
+              <div class="choice-row two-up">
+                <label class="choice choice-green"><input type="radio" name="head_shift" value="false"><span><b>No shift</b><small>Stayed centered</small><kbd>1</kbd></span></label>
+                <label class="choice choice-orange"><input type="radio" name="head_shift" value="true"><span><b>Shifted right</b><small>Moved right by set point</small><kbd>2</kbd></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset id="failureField" disabled>
+              <legend>Why is it unusable?</legend>
+              <select id="failureReason" name="failure_reason">
+                <option value="">Choose a reason…</option>
+                <option value="subject_out_of_frame">Subject out of frame</option>
+                <option value="occluded">Head or torso occluded</option>
+                <option value="wrong_camera_angle">Wrong camera angle</option>
+                <option value="multiple_people">Multiple people confused the view</option>
+                <option value="incomplete_attempt">Incomplete attempt</option>
+                <option value="camera_moved">Camera moved</option>
+                <option value="cannot_judge_head">Cannot judge head movement</option>
+                <option value="other">Other</option>
+              </select>
+            </fieldset>
+
+            <label class="notes-label" for="notes">Notes <span>optional</span></label>
+            <textarea id="notes" name="notes" rows="2" placeholder="Anything future you should know…"></textarea>
+
+            <div class="form-footer">
+              <span id="saveStatus" class="save-status">Not labeled</span>
+              <button id="saveNextButton" class="button button-primary" type="submit">Save &amp; next <span>↵</span></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="jobOverlay" class="job-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="jobTitle">
+    <div class="job-card">
+      <div class="spinner"></div>
+      <p class="eyebrow">Video import</p>
+      <h2 id="jobTitle">Choose today’s video</h2>
+      <p id="jobMessage">A Finder window is opening.</p>
+      <button id="closeJobButton" class="button hidden">Close</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

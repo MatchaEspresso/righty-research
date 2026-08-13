@@ -1,0 +1,373 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0791908BA6AB1D0579FDC1D0 /* RightyLiveAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012D1C320D43B6161406FCE2 /* RightyLiveAnalyzer.swift */; };
+		0FF2BADB1ACE0C9316AE7691 /* RightyOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F95E8617361653611749F6F /* RightyOverlayView.swift */; };
+		3893960062F74CE07BF21D44 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B629EF5053F89C7A4D458B29 /* Assets.xcassets */; };
+		60E1B547F8F017A312BB3CC1 /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843E678AC4A9720AF159F1E1 /* CameraPreviewView.swift */; };
+		640458F4A926C84983B75ED4 /* RightyEvaluationCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF8146C29230B5E0FE715E31 /* RightyEvaluationCapture.swift */; };
+		64603A068FA0F2941A562C77 /* CameraModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A984CF7C1EC2BF7407690D86 /* CameraModel.swift */; };
+		6B2E12CA01C3993CB26DCFB3 /* RightyLiveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847027D8A65FB2CC4928BC66 /* RightyLiveApp.swift */; };
+		818305AFD35C77820C8A131B /* FeedbackEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42ECEA2D76C707F0D3A11E1E /* FeedbackEngine.swift */; };
+		DB71AAB05521DE8740B6317E /* RightyDecisionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E562237F00703B52F2F9A341 /* RightyDecisionEngine.swift */; };
+		DD544C1BD52A97FE6AE08717 /* RightyTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88AD467942563B872037459F /* RightyTypes.swift */; };
+		ECCE5D07356283656F3A32D5 /* AppleVisionPoseRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F776D5282D38E6E36290411 /* AppleVisionPoseRunner.swift */; };
+		EF55660553419B6AE73C355C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92E86588D59065D94D5D7528 /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		012D1C320D43B6161406FCE2 /* RightyLiveAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RightyLiveAnalyzer.swift; sourceTree = "<group>"; };
+		2F776D5282D38E6E36290411 /* AppleVisionPoseRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleVisionPoseRunner.swift; sourceTree = "<group>"; };
+		42ECEA2D76C707F0D3A11E1E /* FeedbackEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackEngine.swift; sourceTree = "<group>"; };
+		5F95E8617361653611749F6F /* RightyOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RightyOverlayView.swift; sourceTree = "<group>"; };
+		66A668248763D4C3E373E3F6 /* RightyLive.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RightyLive.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		843E678AC4A9720AF159F1E1 /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
+		847027D8A65FB2CC4928BC66 /* RightyLiveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RightyLiveApp.swift; sourceTree = "<group>"; };
+		88AD467942563B872037459F /* RightyTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RightyTypes.swift; sourceTree = "<group>"; };
+		92E86588D59065D94D5D7528 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A984CF7C1EC2BF7407690D86 /* CameraModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraModel.swift; sourceTree = "<group>"; };
+		B629EF5053F89C7A4D458B29 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BAD8234F45396768D25B4416 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BF8146C29230B5E0FE715E31 /* RightyEvaluationCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RightyEvaluationCapture.swift; sourceTree = "<group>"; };
+		E562237F00703B52F2F9A341 /* RightyDecisionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RightyDecisionEngine.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		12D80C3E355087CE0143670E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				66A668248763D4C3E373E3F6 /* RightyLive.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		65B7BE704C8D7586BC10265A /* Righty */ = {
+			isa = PBXGroup;
+			children = (
+				2F776D5282D38E6E36290411 /* AppleVisionPoseRunner.swift */,
+				E562237F00703B52F2F9A341 /* RightyDecisionEngine.swift */,
+				BF8146C29230B5E0FE715E31 /* RightyEvaluationCapture.swift */,
+				012D1C320D43B6161406FCE2 /* RightyLiveAnalyzer.swift */,
+				5F95E8617361653611749F6F /* RightyOverlayView.swift */,
+				88AD467942563B872037459F /* RightyTypes.swift */,
+			);
+			path = Righty;
+			sourceTree = "<group>";
+		};
+		7A89EEF9FB5B164793FED0D2 /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				A984CF7C1EC2BF7407690D86 /* CameraModel.swift */,
+				843E678AC4A9720AF159F1E1 /* CameraPreviewView.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+		BE1588D9A41F390F0442B986 = {
+			isa = PBXGroup;
+			children = (
+				CF1F92FA3FC865A8A7CFA954 /* RightyLive */,
+				12D80C3E355087CE0143670E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CC8AE1149806989E437AF65D /* Feedback */ = {
+			isa = PBXGroup;
+			children = (
+				42ECEA2D76C707F0D3A11E1E /* FeedbackEngine.swift */,
+			);
+			path = Feedback;
+			sourceTree = "<group>";
+		};
+		CF1F92FA3FC865A8A7CFA954 /* RightyLive */ = {
+			isa = PBXGroup;
+			children = (
+				B629EF5053F89C7A4D458B29 /* Assets.xcassets */,
+				92E86588D59065D94D5D7528 /* ContentView.swift */,
+				BAD8234F45396768D25B4416 /* Info.plist */,
+				847027D8A65FB2CC4928BC66 /* RightyLiveApp.swift */,
+				7A89EEF9FB5B164793FED0D2 /* Camera */,
+				CC8AE1149806989E437AF65D /* Feedback */,
+				65B7BE704C8D7586BC10265A /* Righty */,
+			);
+			path = RightyLive;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FDFEB7CDE919543FAAB9908A /* RightyLive */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5D5C2826ED7D880AFE9C67F /* Build configuration list for PBXNativeTarget "RightyLive" */;
+			buildPhases = (
+				FDC0AAEBB7F1F235F2D55AA0 /* Sources */,
+				34D37CC06F59F231EA71D17F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RightyLive;
+			packageProductDependencies = (
+			);
+			productName = RightyLive;
+			productReference = 66A668248763D4C3E373E3F6 /* RightyLive.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0FB60AAA29E4FF940A9E5610 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					FDFEB7CDE919543FAAB9908A = {
+						DevelopmentTeam = Q9U378ZZ68;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = F1703B8F63ACED5DDCA983F0 /* Build configuration list for PBXProject "RightyLive" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = BE1588D9A41F390F0442B986;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 12D80C3E355087CE0143670E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FDFEB7CDE919543FAAB9908A /* RightyLive */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		34D37CC06F59F231EA71D17F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3893960062F74CE07BF21D44 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		FDC0AAEBB7F1F235F2D55AA0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ECCE5D07356283656F3A32D5 /* AppleVisionPoseRunner.swift in Sources */,
+				64603A068FA0F2941A562C77 /* CameraModel.swift in Sources */,
+				60E1B547F8F017A312BB3CC1 /* CameraPreviewView.swift in Sources */,
+				EF55660553419B6AE73C355C /* ContentView.swift in Sources */,
+				818305AFD35C77820C8A131B /* FeedbackEngine.swift in Sources */,
+				DB71AAB05521DE8740B6317E /* RightyDecisionEngine.swift in Sources */,
+				640458F4A926C84983B75ED4 /* RightyEvaluationCapture.swift in Sources */,
+				0791908BA6AB1D0579FDC1D0 /* RightyLiveAnalyzer.swift in Sources */,
+				6B2E12CA01C3993CB26DCFB3 /* RightyLiveApp.swift in Sources */,
+				0FF2BADB1ACE0C9316AE7691 /* RightyOverlayView.swift in Sources */,
+				DD544C1BD52A97FE6AE08717 /* RightyTypes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		02F0E4C4C30AEA5E15BCCE86 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = Q9U378ZZ68;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.righty.live;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		9C059B72CE12A17DE558BDAA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = Q9U378ZZ68;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.righty.live;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		9E58B04B8D6766866976F838 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = RightyLive/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = RightyLive;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C177DF85FCDF7C26220AFEB1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = RightyLive/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = RightyLive;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A5D5C2826ED7D880AFE9C67F /* Build configuration list for PBXNativeTarget "RightyLive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E58B04B8D6766866976F838 /* Debug */,
+				C177DF85FCDF7C26220AFEB1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F1703B8F63ACED5DDCA983F0 /* Build configuration list for PBXProject "RightyLive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02F0E4C4C30AEA5E15BCCE86 /* Debug */,
+				9C059B72CE12A17DE558BDAA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0FB60AAA29E4FF940A9E5610 /* Project object */;
+}

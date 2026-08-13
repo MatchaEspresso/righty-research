@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Historical model downloads; preserve locally, do not commit.
+*.pt
+
+# Outputs / scratch / video datasets
+DailyVideo/
+samples/
+debug_data/
+*.mp4
+*.mov
+*.MOV
+*.xcarchive
+*.xcarchive/
+*.mov/
+*.mp4/
+
+.claude/
+**/xcuserdata/
+*.xcuserstate
+DerivedData/
+evaluation/captures/
+evaluation/runs/
+evaluation/.cache/
+evaluation/exports/

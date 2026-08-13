@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "clipID": "fixture_steady",
+  "configuration": {
+    "filteringEnabled": true,
+    "confidenceGatesEnabled": true,
+    "primaryProvider": "vision_2d",
+    "medianWindowSize": 3,
+    "filterResetGapMs": 200,
+    "shiftThresholdSW": 0.08,
+    "min2DJointConfidence": 0.2,
+    "minSamplesPerPhase": 3,
+    "minPhaseCoverage": 0.7,
+    "maxOffsetJumpSW": 0.25,
+    "maxJumpGapMs": 100
+  },
+  "frames": [
+    {"frameIndex": 1, "timestampMs": 0, "wristPhase": 0.1, "vision2D": {"provider": "vision_2d", "frameIndex": 1, "timestampMs": 0, "offsetSW": 0.0, "quality": 0.9, "available": true, "invalidReason": null, "latencyMs": 1.0}, "vision3D": {"provider": "vision_3d", "frameIndex": 1, "timestampMs": 0, "offsetSW": 0.0, "quality": null, "available": true, "invalidReason": null, "latencyMs": 1.0}, "requestOrder": ["vision_2d", "vision_3d"]},
+    {"frameIndex": 2, "timestampMs": 33, "wristPhase": 0.1, "vision2D": {"provider": "vision_2d", "frameIndex": 2, "timestampMs": 33, "offsetSW": 0.0, "quality": 0.9, "available": true, "invalidReason": null, "latencyMs": 1.0}, "vision3D": {"provider": "vision_3d", "frameIndex": 2, "timestampMs": 33, "offsetSW": 0.0, "quality": null, "available": true, "invalidReason": null, "latencyMs": 1.0}, "requestOrder": ["vision_3d", "vision_2d"]},
+    {"frameIndex": 3, "timestampMs": 66, "wristPhase": 0.1, "vision2D": {"provider": "vision_2d", "frameIndex": 3, "timestampMs": 66, "offsetSW": 0.0, "quality": 0.9, "available": true, "invalidReason": null, "latencyMs": 1.0}, "vision3D": {"provider": "vision_3d", "frameIndex": 3, "timestampMs": 66, "offsetSW": 0.0, "quality": null, "available": true, "invalidReason": null, "latencyMs": 1.0}, "requestOrder": ["vision_2d", "vision_3d"]},
+    {"frameIndex": 4, "timestampMs": 99, "wristPhase": 0.2, "vision2D": {"provider": "vision_2d", "frameIndex": 4, "timestampMs": 99, "offsetSW": 0.01, "quality": 0.9, "available": true, "invalidReason": null, "latencyMs": 1.0}, "vision3D": {"provider": "vision_3d", "frameIndex": 4, "timestampMs": 99, "offsetSW": 0.01, "quality": null, "available": true, "invalidReason": null, "latencyMs": 1.0}, "requestOrder": ["vision_3d", "vision_2d"]},
+    {"frameIndex": 5, "timestampMs": 132, "wristPhase": 0.5, "vision2D": {"provider": "vision_2d", "frameIndex": 5, "timestampMs": 132, "offsetSW": 0.02, "quality": 0.9, "available": true, "invalidReason": null, "latencyMs": 1.0}, "vision3D": {"provider": "vision_3d", "frameIndex": 5, "timestampMs": 132, "offsetSW": 0.02, "quality": null, "available": true, "invalidReason": null, "latencyMs": 1.0}, "requestOrder": ["vision_2d", "vision_3d"]},
+    {"frameIndex": 6, "timestampMs": 165, "wristPhase": 1.0, "vision2D": {"provider": "vision_2d", "frameIndex": 6, "timestampMs": 165, "offsetSW": 0.02, "quality": 0.9, "available": true, "invalidReason": null, "latencyMs": 1.0}, "vision3D": {"provider": "vision_3d", "frameIndex": 6, "timestampMs": 165, "offsetSW": 0.02, "quality": null, "available": true, "invalidReason": null, "latencyMs": 1.0}, "requestOrder": ["vision_3d", "vision_2d"]}
+  ],
+  "events": [
+    {"shotIndex": 1, "timestamp": 0.165, "window": {"shotIndex": 1, "timestampMs": 165, "baselineFrameIndices": [1, 2, 3], "motionFrameIndices": [1, 2, 3, 4, 5, 6]}, "vision2D": {"provider": "vision_2d", "rawShiftSW": 0.02, "filteredShiftSW": 0.02, "verdict": "no_shift", "abstentionReasons": [], "validBaselineSamples": 3, "validMotionSamples": 6, "baselineCoverage": 1.0, "motionCoverage": 1.0}, "vision3D": {"provider": "vision_3d", "rawShiftSW": 0.02, "filteredShiftSW": 0.02, "verdict": "no_shift", "abstentionReasons": [], "validBaselineSamples": 3, "validMotionSamples": 6, "baselineCoverage": 1.0, "motionCoverage": 1.0}, "primaryProvider": "vision_2d"}
+  ]
+}

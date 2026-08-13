@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "shift_threshold_sw": {"vision_2d": 0.043, "vision_3d": 0.08},
+  "filter": {"kind": "trailing_median", "window_frames": 3, "reset_gap_ms": 200},
+  "gates": {"min_window_samples": 3, "min_valid_fraction": 0.70, "min_2d_quality": 0.20, "max_adjacent_jump_sw": 0.25, "max_jump_gap_ms": 100},
+  "variants": ["raw", "filter_only", "gates_only", "full"]
+}

@@ -1,0 +1,34 @@
+name: RightyLive
+options:
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: Q9U378ZZ68
+    PRODUCT_BUNDLE_IDENTIFIER: com.righty.live
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  RightyLive:
+    type: application
+    platform: iOS
+    sources:
+      - path: RightyLive
+    info:
+      path: RightyLive/Info.plist
+      properties:
+        CFBundleShortVersionString: "1.0.1"
+        CFBundleVersion: "2"
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Righty uses the camera to track your shooting form and give live head-shift feedback.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_NAME: RightyLive
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
